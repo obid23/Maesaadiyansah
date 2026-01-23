@@ -1,149 +1,311 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profil Saya</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Arial', sans-serif;
-            background: linear-gradient(135deg, #0f0f23, #1a1a2e, #16213e);
-            color: #ffffff;
-            overflow-x: hidden;
-        }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 50px 20px;
-            text-align: center;
-        }
-        h1 {
-            font-size: 3em;
-            margin-bottom: 20px;
-            text-shadow: 0 0 20px #00d4ff;
-            animation: glow 2s ease-in-out infinite alternate;
-        }
-        @keyframes glow {
-            from { text-shadow: 0 0 20px #00d4ff; }
-            to { text-shadow: 0 0 30px #00d4ff, 0 0 40px #00d4ff; }
-        }
-        p {
-            font-size: 1.2em;
-            line-height: 1.6;
-            margin-bottom: 30px;
-        }
-        .profile-img {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            border: 3px solid #00d4ff;
-            margin-bottom: 20px;
-            transition: transform 0.3s ease;
-        }
-        .profile-img:hover {
-            transform: scale(1.1);
-        }
-        .skills {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
-            margin-top: 30px;
-        }
-        .skill {
-            background: rgba(0, 212, 255, 0.1);
-            padding: 10px 20px;
-            border-radius: 20px;
-            border: 1px solid #00d4ff;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        .skill:hover {
-            background: rgba(0, 212, 255, 0.3);
-            transform: translateY(-5px);
-        }
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 30px;
-        }
-        .social-link {
-            display: inline-block;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: rgba(0, 212, 255, 0.1);
-            border: 2px solid #00d4ff;
-            text-align: center;
-            line-height: 50px;
-            font-size: 1.5em;
-            color: #00d4ff;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-        .social-link:hover {
-            background: rgba(0, 212, 255, 0.3);
-            transform: scale(1.2);
-            box-shadow: 0 0 20px #00d4ff;
-        }
-        .interactive-btn {
-            background: #00d4ff;
-            color: #0f0f23;
-            border: none;
-            padding: 15px 30px;
-            font-size: 1.2em;
-            border-radius: 25px;
-            cursor: pointer;
-            margin-top: 30px;
-            transition: all 0.3s ease;
-        }
-        .interactive-btn:hover {
-            background: #0099cc;
-            transform: scale(1.05);
-        }
-        .hidden {
-            display: none;
-        }
-        .reveal {
-            animation: fadeIn 1s ease-in-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
+<meta charset="UTF-8">
+<title>Gaming Professional Profile</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  min-height:100vh;
+  font-family:'Poppins',sans-serif;
+  color:#fff;
+  background:
+    linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.85)),
+    url('https://wallpapershome.com/images/pages/ico_h/26309.jpg');
+  background-size:cover;
+  background-position:center;
+  overflow:hidden;
+}
+
+/* ================= LOADING ================= */
+#loading{
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  font-family:'Orbitron',sans-serif;
+}
+
+.loading-box{
+  width:380px;
+  background:rgba(255,255,255,.05);
+  border-radius:16px;
+  padding:25px;
+  box-shadow:0 0 30px rgba(0,255,255,.25);
+}
+
+.loading-box h2{
+  text-align:center;
+  font-size:18px;
+  letter-spacing:3px;
+  margin-bottom:15px;
+}
+
+.scan-log{
+  font-size:12px;
+  line-height:1.6;
+  height:90px;
+  overflow:hidden;
+  opacity:.85;
+}
+
+.progress{
+  margin-top:15px;
+  height:6px;
+  background:#111;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.progress span{
+  display:block;
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#6bdcff,#7dffb3);
+  animation:load 4s forwards;
+}
+
+@keyframes load{to{width:100%}}
+
+/* ================= RGB TOGGLE ================= */
+.rgb-toggle{
+  position:fixed;
+  top:20px;
+  right:20px;
+  z-index:10;
+  cursor:pointer;
+}
+.rgb-toggle img{
+  width:46px;
+  filter:drop-shadow(0 0 8px rgba(0,255,255,.4));
+}
+.rgb-toggle img.off{
+  filter:grayscale(1) opacity(.6);
+}
+
+/* ================= APP ================= */
+.app{
+  display:none;
+  min-height:100vh;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.container{
+  max-width:1000px;
+  width:100%;
+  padding:40px;
+  background:rgba(255,255,255,.06);
+  backdrop-filter:blur(16px);
+  border-radius:22px;
+  position:relative;
+}
+
+/* RGB BORDER (DIM) */
+.container.rgb::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:24px;
+  background:linear-gradient(
+    90deg,
+    rgba(255,80,80,.45),
+    rgba(255,220,100,.45),
+    rgba(100,255,200,.45),
+    rgba(100,220,255,.45),
+    rgba(200,140,255,.45),
+    rgba(255,80,80,.45)
+  );
+  background-size:400%;
+  filter:blur(10px);
+  animation:rgb 14s linear infinite;
+  z-index:-1;
+}
+@keyframes rgb{to{background-position:400%}}
+
+/* ================= PROFILE ================= */
+.profile{text-align:center;margin-bottom:40px}
+.profile img{
+  width:140px;height:140px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid rgba(255,255,255,.8);
+  box-shadow:0 0 18px rgba(0,255,255,.4);
+  margin-bottom:18px;
+}
+.profile h1{
+  font-family:'Orbitron',sans-serif;
+  letter-spacing:3px;
+}
+.profile p{opacity:.85;margin-top:6px}
+
+/* ================= GRID ================= */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+.card{
+  background:rgba(255,255,255,.08);
+  border-radius:14px;
+  padding:20px;
+}
+.card h3{
+  color:#7df9ff;
+  font-size:13px;
+  letter-spacing:1px;
+  margin-bottom:8px;
+}
+.card p{font-size:14px}
+
+/* ================= SOCIAL ================= */
+.social{
+  display:flex;
+  gap:10px;
+  margin-top:10px;
+}
+.social a{
+  flex:1;
+  text-align:center;
+  padding:10px;
+  border-radius:8px;
+  background:rgba(0,255,255,.12);
+  color:#7df9ff;
+}
+
+/* ================= HUD ================= */
+.hud{
+  position:fixed;
+  bottom:15px;
+  left:15px;
+  background:rgba(0,0,0,.55);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(0,255,255,.25);
+  border-radius:12px;
+  padding:10px 14px;
+  font-family:'Orbitron',sans-serif;
+  font-size:11px;
+  line-height:1.6;
+  box-shadow:0 0 20px rgba(0,255,255,.25);
+}
+.hud span{
+  color:#7df9ff;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .container{padding:25px}
+  .container.rgb::before{filter:blur(6px)}
+}
+</style>
 </head>
+
 <body>
-    <div class="container">
-        <img src="profile.png" alt="Foto Profil" class="profile-img">
-        <h1>MAESA ADIYANSAH</h1>
-        <p>Selamat datang di profil saya! Saya adalah seorang Admin Online, yang tertarik dengan Coding. Website ini dirancang dengan bangga dan bahagia untuk pengalaman yang menarik.</p>
-                
-        <div class="social-links">
-            <a href="https://instagram.com/username" class="social-link" target="https://www.instagram.com/maesaaaaaa_15?igsh=dmhnMnZpamgwY3J5">📷</a>
-            <a href="https://facebook.com/username" class="social-link" target="_blank">📘</a>
-            <a href="https://tiktok.com/@username" class="social-link" target="_blank">🎵</a>
-            <a href="https://discord.gg/invitecode" class="social-link" target="_blank">💬</a>
-        </div>
-        
-        <button class="interactive-btn" onclick="toggleBio()">Tampilkan Bio Lengkap</button>
-        
-        <div id="full-bio" class="hidden">
-            <p class="reveal">Bio lengkap:Untuk mengenal saya lebih jauh silahkan klik beberapa tombol di atas.			        Kamera(Instagram), Buku(Facebook), Not Musik(Tiktok), Bubble Chat(Discord).</p>
-        </div>
+
+<!-- LOADING -->
+<div id="loading">
+  <div class="loading-box">
+    <h2>FILE SCANNING</h2>
+    <div class="scan-log" id="scanLog"></div>
+    <div class="progress"><span></span></div>
+  </div>
+</div>
+
+<!-- RGB TOGGLE -->
+<div class="rgb-toggle" onclick="toggleRGB()">
+  <img id="switch" src="data:image/svg+xml;utf8,
+  <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>
+    <rect x='4' y='20' rx='12' ry='12' width='56' height='24' fill='%2300ffff'/>
+    <circle cx='44' cy='32' r='10' fill='white'/>
+  </svg>">
+</div>
+
+<!-- HUD -->
+<div class="hud">
+  FPS: <span id="fps">60</span><br>
+  TIME: <span id="time"></span><br>
+  STATUS: <span style="color:#00ff88">ONLINE</span>
+</div>
+
+<!-- APP -->
+<div class="app" id="app">
+  <div class="container rgb" id="container">
+
+    <div class="profile">
+      <img src="profile.jpg">
+      <h1>MAESA ADIYANSAH</h1>
+      <p>Professional Admin • Delivery Pack Online • Gambling Enthusiast</p>
     </div>
 
-    <script>
-        function toggleBio() {
-            const bio = document.getElementById('full-bio');
-            bio.classList.toggle('hidden');
-            if (!bio.classList.contains('hidden')) {
-                bio.classList.add('reveal');
-            }
-        }
-    </script>
+    <div class="grid">
+      <div class="card"><h3>Email</h3><p>ob150504@gmail.com</p></div>
+      <div class="card"><h3>Domisili</h3><p>Tanah Sereal, Jakarta, Indonesia</p></div>
+      <div class="card"><h3>Spesialisasi</h3><p>Competitive Gaming, Pro Prayer, Pro Nanasoto & Piubet Web Game</p></div>
+      <div class="card"><h3>Pengalaman</h3><p>4+ tahun di team online sas</p></div>
+      <div class="card">
+        <h3>Media Sosial</h3>
+        <div class="social">
+          <a href="https://www.instagram.com/maesaaaaaa_15?igsh=dmhnMnZpamgwY3J5"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/share/1DPsbA5HbM/?mibextid=wwXIfr"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-tiktok"></i></a>
+          <a href="#"><i class="fab fa-discord"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== SCAN LOG ===== */
+const logs=[
+  "Scanning system files...",
+  "Checking security modules...",
+  "Detecting bugs...",
+  "Optimizing performance...",
+  "System ready."
+];
+let i=0;
+const logBox=document.getElementById("scanLog");
+const logInterval=setInterval(()=>{
+  if(i<logs.length){
+    logBox.innerHTML+=logs[i]+"<br>";
+    i++;
+  }
+},700);
+
+/* ===== LOAD ===== */
+setTimeout(()=>{
+  document.getElementById("loading").style.display="none";
+  document.getElementById("app").style.display="flex";
+  document.body.style.overflow="auto";
+},4200);
+
+/* ===== RGB TOGGLE ===== */
+let rgbOn=true;
+const container=document.getElementById("container");
+const sw=document.getElementById("switch");
+function toggleRGB(){
+  rgbOn=!rgbOn;
+  container.classList.toggle("rgb");
+  sw.classList.toggle("off");
+}
+
+/* ===== HUD ===== */
+setInterval(()=>{
+  document.getElementById("fps").innerText=55+Math.floor(Math.random()*10);
+  document.getElementById("time").innerText=new Date().toLocaleTimeString();
+},1000);
+</script>
+
 </body>
 </html>
